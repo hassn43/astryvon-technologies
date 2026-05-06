@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-brand-blue: #0033FF;
+  --color-brand-navy: #000814;
+  --color-brand-gray: #F8FAFC;
+  
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2.5rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-white text-brand-navy selection:bg-brand-blue selection:text-white cursor-none;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tighter font-black text-brand-navy;
+  }
+
+  /* Hide cursor on mobile */
+  @media (hover: none) {
+    body {
+      cursor: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-2xl bg-white/60 border border-white/20;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-brand-navy via-brand-blue to-brand-navy bg-[length:200%_auto];
+    animation: shine 8s linear infinite;
+  }
+
+  .bg-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .bg-glow::before {
+    content: '';
+    @apply absolute top-0 left-1/2 -translate-x-1/2 w-[1400px] h-[700px] bg-brand-blue/5 blur-[180px] rounded-full -z-10 pointer-events-none;
+  }
+
+  .scroll-progress {
+    @apply fixed top-0 left-0 right-0 h-1 bg-brand-blue z-[100] origin-left;
+  }
+
+  .noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--color-brand-blue);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: transform 0.1s ease-out;
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(0, 51, 255, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
